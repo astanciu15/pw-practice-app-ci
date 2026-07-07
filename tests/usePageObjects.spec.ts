@@ -4,14 +4,14 @@ import { faker } from "@faker-js/faker";
 
 test.beforeEach(async ({ page }, testInfo) => {
   // baseUrl is set in playwright.config.ts under
-  use: {
-  /* Base URL to use in actions like `await page.goto('')`. */
-  baseURL: "http://localhost:4200/"
-  // if (process.env.Base_URL) {
-  //   await page.goto(process.env.Base_URL);
-  // } else {
-  //   console.log("Please define an valid URL.");
-  // }
+  // use: {
+  // /* Base URL to use in actions like `await page.goto('')`. */
+  // baseURL: "http://localhost:4200/"
+  if (process.env.Base_URL) {
+    await page.goto(process.env.Base_URL);
+  } else {
+    console.log("Please define an valid URL.");
+  }
 });
 
 test("navigate to form page @smoke @regression", async ({ page }) => {
