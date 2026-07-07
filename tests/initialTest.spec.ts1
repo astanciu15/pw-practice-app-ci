@@ -1,0 +1,53 @@
+import { test } from "@playwright/test";
+// hooks: beforeAll, beforeEach, afterEach, afterAll
+test.beforeAll(async ({ page }) => {
+  console.log("We are in BeforeAll");
+});
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+});
+
+// npm start ==> start aplication
+// build in fixtures: page, browser, request, context
+// se foloseste await si se pune async in fata functiei!!!
+test("Navigate to form Layouts page", async ({ page }) => {
+  await page.getByText("Form Layouts").click();
+});
+
+test("Navigate to Datepicker page", async ({ page }) => {
+  await page.getByText("Datepicker").click();
+});
+
+test.afterEach(async ({ page }) => {
+  console.log("We are in AfterEach!");
+});
+
+test.afterAll(async ({ page }) => {
+  console.log("We are in AfterAll!");
+});
+
+// test.describe.only ==> ruleaza numai suita asta
+test.describe("suite1", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.getByText("Forms").click();
+  });
+  test("Navigate to form Layouts page", async ({ page }) => {
+    await page.getByText("Form Layouts").click();
+  });
+  test("Navigate to Datepicker page", async ({ page }) => {
+    await page.getByText("Datepicker").click();
+  });
+});
+
+test.describe("suite2", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.getByText("Modal & Overlays").click();
+  });
+  test("Navigate to form Layouts page", async ({ page }) => {
+    await page.getByText("Dialog").click();
+  });
+  test("Navigate to Datepicker page", async ({ page }) => {
+    await page.getByText("Window").click();
+  });
+});
