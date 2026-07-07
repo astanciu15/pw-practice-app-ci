@@ -44,3 +44,10 @@ test("parametrized methods @smoke", async ({ page }) => {
   // await pm.onDatepickerPage().selectCommonDatePickerDateFromToday(9);
   // await pm.onDatepickerPage().selectDatepickerWithRangeFromToday(1, 2);
 });
+
+test.only("testing with ci", async ({ page }) => {
+  const pm = new PageManager(page);
+
+  await pm.navigateTo().formLayoutsPage();
+  await pm.navigateTo().datepickerPage();
+});
